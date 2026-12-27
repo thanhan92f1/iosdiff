@@ -9,7 +9,9 @@ import (
 	"testing"
 )
 
-func golden(name string) string { return filepath.Join("..", "..", "testdata", "golden", "router", name) }
+func golden(name string) string {
+	return filepath.Join("..", "..", "testdata", "golden", "router", name)
+}
 
 func runCLI(t *testing.T, stdin string, args ...string) (int, string, string) {
 	t.Helper()
