@@ -1,0 +1,16 @@
+# Build output
+/iosdiff
+/iosdiff.exe
+/dist/
+*.test
+*.out
+coverage.*
+
+# Fuzz cache (failing inputs under testdata/fuzz are committed on purpose)
+/fuzz-cache/
+
+# Editors
+.idea/
+.vscode/
+*.swp
+.DS_Store
