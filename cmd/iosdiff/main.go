@@ -233,7 +233,7 @@ func parseCmd(args []string, stdin io.Reader, stdout, stderr io.Writer) error {
 }
 
 func load(name string, stdin io.Reader) (*iosdiff.Config, error) {
-	var r io.Reader = stdin
+	r := stdin
 	if name != "-" {
 		f, err := os.Open(name)
 		if err != nil {
