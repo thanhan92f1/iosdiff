@@ -30,5 +30,5 @@ intentional output change, regenerate them with `go test -run TestGolden
 ## Pull requests
 
 Small, focused pull requests with a test that fails before the change are
-easiest to review. CI (lint, vet, tests on Linux, macOS and Windows, fuzzing)
+easiest to review. CI (lint, vet, tests on Linux and Windows, fuzzing)
 must be green before merge.
