@@ -1,0 +1,18 @@
+no vlan 99
+default interface GigabitEthernet1/0/2
+no interface Vlan99
+vlan 30
+ name video
+policy-map UPLINK-QOS
+ class VIDEO
+  bandwidth percent 30
+interface GigabitEthernet1/0/1
+ switchport access vlan 20
+interface GigabitEthernet1/0/48
+ switchport trunk allowed vlan 10,20,30
+no ip access-list standard MGMT
+ip access-list standard MGMT
+ permit 198.51.100.10
+ permit 192.0.2.0 0.0.0.255
+ deny any log
+ip community-list standard CUSTOMERS permit 64512:300

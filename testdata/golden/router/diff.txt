@@ -1,0 +1,38 @@
+  crypto pki certificate chain TP-self-signed-1234567890
+-  certificate self-signed 01
+-   3082032E 30820216 A0030201 02020101 300D0609 2A864886 F70D0101 05050030
+-   30312E30 2C060355 04031325 494F532D 53656C66 2D536967 6E65642D 43657274
++  certificate self-signed 01
++   3082032E 30820216 A0030201 02020101 300D0609 2A864886 F70D0101 05050030
++   30312E30 2C060355 04031325 494F532D 53656C66 2D536967 6E65642D 43657299
+  interface GigabitEthernet0/0/0
+-  description uplink to transit-a
++  description uplink to transit-a (circuit 4411)
+  interface GigabitEthernet0/0/1
+-  shutdown
+- interface Loopback99
+-  description old test loopback
+-  ip address 192.0.2.99 255.255.255.255
+  router bgp 64512
++  neighbor 198.51.100.5 remote-as 64514
++  neighbor 198.51.100.5 description transit-b
+   address-family ipv4
++   neighbor 198.51.100.5 activate
++   neighbor 198.51.100.5 route-map TRANSIT-OUT out
+- ip prefix-list ANNOUNCE seq 10 permit 192.0.2.0/24
++ ip prefix-list ANNOUNCE seq 10 permit 192.0.2.0/24 le 32
+  ip access-list extended EDGE-IN
+-  20 permit icmp any any
++  20 permit icmp any any echo
++  25 permit udp any host 198.51.100.2 eq 123
++ access-list 10 permit 198.51.100.0 0.0.0.255
++ logging host 192.0.2.50
+- banner motd
+-  Authorized access only.
+-  Disconnect now if you are not authorized.
++ banner motd
++  Authorized access only.
++  All sessions are logged.
+  line vty 0 4
+-  exec-timeout 15 0
++  exec-timeout 5 0

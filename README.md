@@ -3,8 +3,8 @@
 Semantic diff, remediation and query for Cisco IOS / IOS-XE style
 configurations, as a Go library and a single static binary.
 
-Work in progress: the parser, diff engine and CLI land in the first pull
-requests.
+Work in progress: this release contains the Go library; the command-line
+tool follows in the next pull request.
 
 ## Why
 
