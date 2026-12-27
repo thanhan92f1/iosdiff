@@ -24,3 +24,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   lists.
 - Text and JSON output, and hierarchical regular-expression queries.
 - Golden-file, table-driven and fuzz tests; CI on Linux, macOS and Windows.
+- `iosdiff` command with `diff`, `remediate`, `query`, `parse` and `version`
+  subcommands, ignore files and patterns, extra ordered sections and
+  `diff(1)`-style exit codes.
